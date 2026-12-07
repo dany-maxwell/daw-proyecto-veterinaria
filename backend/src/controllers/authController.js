@@ -177,7 +177,6 @@ const confirmarCuenta = async (req, res) => {
 const iniciarSesion = async (req, res) => {
   try {
     const { correo, password } = req.body;
-
     if (
       typeof correo !== "string" ||
       typeof password !== "string" ||
@@ -207,7 +206,6 @@ const iniciarSesion = async (req, res) => {
         mensaje: "Credenciales incorrectas"
       });
     }
-
     if (!usuario.estado) {
       return res.status(403).json({
         mensaje: "Usuario inactivo"
@@ -219,7 +217,6 @@ const iniciarSesion = async (req, res) => {
         mensaje: "Debes confirmar tu correo antes de iniciar sesión"
       });
     }
-
     const token = generarToken(usuario);
 
     res.json({

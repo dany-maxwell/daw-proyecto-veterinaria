@@ -8,7 +8,6 @@ export const registrarUsuario = async (datos) => {
 
 export const iniciarSesion = async (credenciales) => {
     const respuesta = await api.post("/auth/login", credenciales);
-
     return respuesta.data;
 };
 
