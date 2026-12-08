@@ -4,7 +4,6 @@
   "description": "",
   "keywords": [],
   "license": "ISC",
-  "author": "",
   "type": "module",
   "main": "server.js",
   "scripts": {
