@@ -2,12 +2,33 @@
 import CardPassword from '../components/profile/CardPassword'
 import { CardProfile } from '../components/profile/CardProfile'
 import FormProfile from '../components/profile/FormProfile'
-
+import { useEffect, useState } from 'react'
+import { obtenerPerfil } from '../services/authService'
 
 const Profile = () => {
 
+    const [perfil, setPerfil] = useState(null);
+
     const fecha = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     
+    useEffect(() => {
+        const cargarPerfil = async () => {
+            try {
+                const datos = await obtenerPerfil();
+                setPerfil(datos.usuario)
+                console.log("Perfil obtenido", datos.usuario);
+            }
+            catch (error) {
+                console.error(
+                    "Error al obtener perfil:",
+                    error.response?.status,
+                    error.response?.data?.mensaje || error.mensaje
+                )
+            }
+        }
+        cargarPerfil()
+    }, [])
+
     return (
         <>
 
@@ -33,16 +54,14 @@ const Profile = () => {
                 
                 {/* Fomrulario perfil */}
                 <div className='w-full md:w-1/2'>
-                    <FormProfile />
+                    {perfil && <FormProfile perfil={perfil} />}
                 </div>
 
 
                 <div className='w-full md:w-1/2'>
-
                 {/* Card para mostrar el perfil y formulario para cambiar la contraseña */}
-                    <CardProfile />
+                    {perfil && <CardProfile perfil={perfil} />}
                     <CardPassword />
-                
                 </div>
             </div>
         </>
