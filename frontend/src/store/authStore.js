@@ -8,6 +8,15 @@ const useAuthStore = create((set) => ({
         set({ usuario, token});
     },
 
+    actualizarUsuario: (datos) => {
+        set((state) => ({
+            usuario: {
+                ...state.usuario,
+                ...datos
+            }
+        }))
+    },
+
     cerrarSesion: () => {
         set({
             usuario: null,

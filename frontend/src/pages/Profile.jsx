@@ -4,10 +4,15 @@ import { CardProfile } from '../components/profile/CardProfile'
 import FormProfile from '../components/profile/FormProfile'
 import { useEffect, useState } from 'react'
 import { obtenerPerfil } from '../services/authService'
+import useAuthStore from '../store/authStore'
 
 const Profile = () => {
 
     const [perfil, setPerfil] = useState(null);
+
+    const actualizarUsuario = useAuthStore(
+        state => state.actualizarUsuario
+    )
 
     const fecha = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     
@@ -28,6 +33,11 @@ const Profile = () => {
         }
         cargarPerfil()
     }, [])
+
+    const sincronizarPerfil = (usuarioActualizado) => {
+        setPerfil(usuarioActualizado)
+        actualizarUsuario(usuarioActualizado)
+    }
 
     return (
         <>
@@ -54,7 +64,12 @@ const Profile = () => {
                 
                 {/* Fomrulario perfil */}
                 <div className='w-full md:w-1/2'>
-                    {perfil && <FormProfile perfil={perfil} />}
+                    {perfil && (
+                    <FormProfile 
+                    perfil={perfil}
+                    onActualizarPerfil={sincronizarPerfil} 
+                    />)
+                    }
                 </div>
 
 

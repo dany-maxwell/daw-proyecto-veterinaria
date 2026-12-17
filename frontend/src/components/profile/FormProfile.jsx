@@ -1,5 +1,7 @@
 import { useState } from "react"
-const FormularioPerfil = ({ perfil }) => {
+import { actualizarPerfil } from "../../services/authService"
+
+const FormularioPerfil = ({ perfil, onActualizarPerfil }) => {
 
     const [formulario, setFormulario] = useState({
         nombre: perfil.nombre ?? "",
@@ -8,6 +10,10 @@ const FormularioPerfil = ({ perfil }) => {
         celular: perfil.celular ?? "",
         correo: perfil.correo ?? ""
     })
+
+    const [mensaje, setMensaje] = useState("")
+    const [error, setError] = useState("")
+    const [cargando, setCargando] = useState(false)
 
     const manejarCambio = (e) => {
         setFormulario(anterior => ({
@@ -18,14 +24,43 @@ const FormularioPerfil = ({ perfil }) => {
 
     const manejarEnvio = (e) => {
         e.preventDefault()
-        console.log("Datos modificados: ", formulario)
+        setMensaje("")
+        setError("")
+        setCargando("")
     }
     
     return (
 
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <h2 className='font-black text-2xl mb-4 text-[#193e4b9b]'>Actualizar perfil</h2>
+            {mensaje && (
+                <p role="status" className="bg-green-100 text-green-700 p-3 rounded-mb mb-4">
+                    {mensaje}
+                </p>
+            )}
+            {error && (
+                <p role="status" className="bg-red-100 text-red-700 p-3 rounded-mb mb-4">
+                    {error}
+                </p>
+            )}
             <form onSubmit={manejarEnvio}>
+                <fieldset disabled={cargando}>
+                    <div>
+                        <input 
+                            type="email" 
+                            name="correo"
+                            value={formulario.correo}
+                            readOnly
+                            className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5 bg-gray-100 cursor-not-allowed"    
+                        />
+                    </div>
+                    <input 
+                        type="submit"
+                        value={cargando ? "Guardando..." : "Guardar cambios"}
+                        disabled={cargando}
+                        className="bg-gray-800 p-2 mt-5 text-slate-300 font-bold rounded-1g hover:bg-gray-600 cursor-pointer transition-all" 
+                        />
+                </fieldset>
                 <div>
                     <label className="mb-2 block text-sm font-semibold">Nombre</label>
                     <input 
